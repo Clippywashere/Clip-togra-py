@@ -15,15 +15,9 @@ def affine_encrypt(chaining,ptext,keys):
                 if math.gcd(slope,26) != 1:
                     raise Exception('Invalid slope')
                 intercept = int(input("Enter intercept: "))
-            case 2:
-                slope = 25
-                intercept = 25
             case 3:
                 slope = 1
                 intercept = int(input("Enter key: "))
-            case 4:
-                slope = 1
-                intercept = 13
     else:
         affine_choice = int(keys[0])
         alpha_capital = keys[1]
@@ -33,15 +27,16 @@ def affine_encrypt(chaining,ptext,keys):
                 if math.gcd(slope,26) != 1:
                     raise Exception('Invalid slope')
                 intercept = int(keys[3])
-            case 2:
-                slope = 25
-                intercept = 25
             case 3:
                 slope = 1
                 intercept = int(keys[2])
-            case 4:
-                slope = 1
-                intercept = 13
+    match affine_choice:
+        case 2:
+            slope = 25
+            intercept = 25
+        case 4:
+            slope = 1
+            intercept = 13
 
     ptext = input_validator(ptext)
 
@@ -49,8 +44,6 @@ def affine_encrypt(chaining,ptext,keys):
         if i in alpha_capital:
             cletter = alpha_capital[(alpha_capital.index(i)*slope + intercept) %26]
             ctext += cletter
-        else:
-            pass
 
     return ctext
 
@@ -69,15 +62,9 @@ def affine_decrypt(chaining,ctext,keys):
                 if math.gcd(slope,26) != 1:
                     raise Exception('Invalid slope')
                 intercept = int(input("Enter intercept: "))
-            case 2:
-                slope = 25
-                intercept = 25
             case 3:
                 slope = 1
                 intercept = int(input("Enter key: "))
-            case 4:
-                slope = 1
-                intercept = 13
     else:
         affine_choice = int(keys[0])
         alpha_capital = keys[1]
@@ -87,15 +74,16 @@ def affine_decrypt(chaining,ctext,keys):
                 if math.gcd(slope,26) != 1:
                     raise Exception('Invalid slope')
                 intercept = int(keys[3])
-            case 2:
-                slope = 25
-                intercept = 25
             case 3:
                 slope = 1
                 intercept = int(keys[2])
-            case 4:
-                slope = 1
-                intercept = 13
+    match affine_choice:
+        case 2:
+            slope = 25
+            intercept = 25
+        case 4:
+            slope = 1
+            intercept = 13
 
     ctext = input_validator(ctext)
 
@@ -103,8 +91,6 @@ def affine_decrypt(chaining,ctext,keys):
         if i in alpha_capital:
             pletter = alpha_capital[int((alpha_capital.index(i) -intercept)*(slope_inverse[slope%26])) %26]
             ptext += pletter
-        else:
-            pass
 
     return ptext
 
